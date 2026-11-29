@@ -153,7 +153,7 @@ export default function Home({ demoMode = true }: { demoMode?: boolean }) {
         </div>
 
         <button className="workspace-switch">
-          <span className="workspace-avatar">SM</span>
+          <span className="workspace-avatar">SK</span>
           <span className="workspace-copy"><strong>Dr. Santosh Kumar</strong><small>Personal practice</small></span>
           <ChevronDown size={15} className="muted-icon" />
         </button>
@@ -176,8 +176,8 @@ export default function Home({ demoMode = true }: { demoMode?: boolean }) {
 
         <div className="sidebar-bottom">
           <div className="privacy-card"><ShieldCheck size={17} /><div><strong>Demo data only</strong><span>Do not enter patient details</span></div></div>
-          <button className="profile-link" onClick={() => setToast("Signed in as Dr. Sanjay Mehta (demo).")}>
-            <span className="doctor-avatar">SM</span><span className="profile-copy"><strong>Dr. Sanjay Mehta</strong><small>General physician</small></span><MoreHorizontal size={19} className="muted-icon" />
+          <button className="profile-link" onClick={() => setToast("Signed in as Dr. Santosh kumar (demo).")}>
+            <span className="doctor-avatar">SK</span><span className="profile-copy"><strong>Dr. Santosh kumar</strong><small>General physician</small></span><MoreHorizontal size={19} className="muted-icon" />
           </button>
         </div>
       </aside>
@@ -191,7 +191,7 @@ export default function Home({ demoMode = true }: { demoMode?: boolean }) {
           <div className="topbar-actions">
             <label className="search-box"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search anything..." aria-label="Search patients and appointments" /><kbd>⌘ K</kbd></label>
             <button className="icon-button notification-button" aria-label="Notifications" onClick={() => setToast("You’re all caught up on notifications.")}><Bell size={18} /><i /></button>
-            <button className="topbar-avatar" aria-label="Open account menu" onClick={() => setToast("Signed in as Dr. Sanjay Mehta (demo).")}>SM</button>
+            <button className="topbar-avatar" aria-label="Open account menu" onClick={() => setToast("Signed in as Dr. Santosh kumar (demo).")}>SK</button>
           </div>
         </header>
 
@@ -397,7 +397,7 @@ function AppointmentModal({ appointment, onClose, onConfirm, onCancel }: { appoi
   const [qr, setQr] = useState("");
   const deepLink = `upi://pay?pa=care@upi&pn=Dr.%20Sanjay%20Mehta&am=${appointment.amount}&cu=INR&tn=${encodeURIComponent(appointment.id)}`;
   useEffect(() => { void QRCode.toDataURL(deepLink, { width: 176, margin: 1, color: { dark: "#183b31", light: "#ffffff" } }).then(setQr); }, [deepLink]);
-  const whatsapp = `https://wa.me/${appointment.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello ${appointment.name}, your appointment with Dr. Sanjay Mehta is scheduled for Sunday, November 29 at ${appointment.time}. Booking ID: ${appointment.id}.`)}`;
+  const whatsapp = `https://wa.me/${appointment.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello ${appointment.name}, your appointment with Dr. Santosh kumar is scheduled for Sunday, November 29 at ${appointment.time}. Booking ID: ${appointment.id}.`)}`;
 
   return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><section className="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><div className="modal-header"><div><span className="modal-kicker">APPOINTMENT DETAILS</span><h2 id="detail-title">{appointment.id}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19} /></button></div><div className="detail-patient"><Avatar person={appointment} size="large" /><div><strong>{appointment.name}</strong><span>{appointment.kind}</span></div><StatusBadge status={appointment.status} /></div><div className="detail-information"><div><span>DATE & TIME</span><strong>Sunday, Nov 29 · {appointment.time}</strong></div><div><span>DURATION</span><strong>10 minutes</strong></div><div><span>EMAIL</span><strong>{appointment.email}</strong></div><div><span>PHONE</span><strong>{appointment.phone}</strong></div></div>{appointment.status === "Awaiting payment" && <div className="qr-card"><div className="qr-copy"><span>UPI PAYMENT</span><strong>{money(appointment.amount)}</strong><small>Scan to pay · Ref {appointment.id}</small><a className="upi-link" href={deepLink}>Pay with UPI app <ArrowUpRight size={14} /></a></div>{qr ? <Image src={qr} alt={`UPI payment QR for ${appointment.id}`} width={112} height={112} unoptimized /> : <div className="qr-placeholder" />}</div>}<div className="detail-actions"><a className="button button-whatsapp" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp confirmation</a>{appointment.status === "Awaiting payment" && <button className="button button-primary" onClick={onConfirm}><Check size={16} /> Confirm payment</button>}{appointment.status !== "Cancelled" && <button className="button button-danger" onClick={onCancel}><X size={16} /> Cancel booking</button>}</div><p className="modal-footnote"><ShieldCheck size={14} /> Payment confirmation should only be recorded after checking your UPI app.</p></section></div>;
 }

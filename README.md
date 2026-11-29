@@ -31,12 +31,12 @@ The host dashboard data is synthetic and resets when the page reloads. The dashb
 
 1. Create a Supabase project on its free tier and copy `.env.example` to `.env.local`.
 2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from the project API settings. Keep `SUPABASE_SERVICE_ROLE_KEY` server-only; never prefix it with `NEXT_PUBLIC_`.
-3. Apply `supabase/migrations/202611290001_initial_schema.sql` in the SQL editor, then apply `supabase/seed.sql` for placeholder host settings.
+3. Apply `supabase/migrations/202611290001_initial_schema.sql` and `supabase/migrations/202611290002_single_host.sql` in order in the SQL editor, then apply `supabase/seed.sql` for placeholder host settings. Before applying the second migration to an existing project, ensure no more than one profile already has the `host` role; the index enforces a maximum of one host.
 4. Enable email OTP in Supabase Auth and add your local and deployed `/auth/callback` URLs to the allowed redirect URLs.
-5. Create the host's Supabase Auth account. Promote that profile to `host` from a trusted SQL editor/admin session; never expose role editing to attendees. For example: `update public.profiles set role = 'host' where id = (select id from auth.users where email = 'ipvikas@gmail.com');`
+5. Sign in once with `ipvikas@gmail.com` to create the host's Supabase Auth account and profile. Promote that profile to `host` from a trusted SQL editor/admin session; never expose role editing to attendees. New profiles default to `attendee`, and the single-host index prevents a second host profile. For example: `update public.profiles set role = 'host' where id = (select id from auth.users where email = 'ipvikas@gmail.com');`
 6. Replace the placeholder VPA, provider name, phone, and consultation fee before using the UPI deep link.
 
-The migration uses RLS, a unique UTC slot start, a partial unique active-booking index, an atomic `book_slot` RPC, unique UTRs, owner-scoped record policies, a private Storage bucket, and a one-minute hold expiry job. Audit triggers record clinical-record, file, and payment writes; authenticated record endpoints audit reads and issue 60-second signed URLs. **The migration requires Supabase's `pg_cron` extension.** Review the SQL and run isolated RLS and concurrency tests against your own project before use.
+The migrations use RLS, a unique UTC slot start, a partial unique active-booking index, an atomic `book_slot` RPC, unique UTRs, owner-scoped record policies, a private Storage bucket, a one-minute hold expiry job, and a single-host index. Audit triggers record clinical-record, file, and payment writes; authenticated record endpoints audit reads and issue 60-second signed URLs. **The initial migration requires Supabase's `pg_cron` extension.** Review the SQL and run isolated RLS and concurrency tests against your own project before use.
 
 ## API routes
 
