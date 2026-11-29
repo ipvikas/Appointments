@@ -41,11 +41,11 @@ export default function LoginPage() {
   return (
     <main className="login-shell">
       <section className="login-panel">
-        <div className="login-brand"><span><Activity size={21} /></span><strong>wellnest</strong></div>
+        <div className="login-brand"><span><Activity size={21} /></span><strong>Manas Hospital</strong></div>
         <div className="login-content">
           <div className="login-kicker"><ShieldCheck size={14} /> PRIVATE PRACTICE PORTAL</div>
           <h1>Care starts<br />with a hello.</h1>
-          <p>Sign in securely with a one-time email link to access your Wellnest workspace.</p>
+          <p>Sign in securely with a one-time email link to access your Manas Hospital account.</p>
           <form onSubmit={sendLink}>
             <label htmlFor="login-email">Email address</label>
             <input id="login-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
@@ -55,11 +55,11 @@ export default function LoginPage() {
           {error && <p className="login-error" role="alert">{error}</p>}
           <div className="login-footnote"><ShieldCheck size={14} /> Your sign-in link is private and expires after use.</div>
         </div>
-        <div className="login-footer">© 2026 Wellnest Health <span>Care, made clear.</span></div>
+        <div className="login-footer">© 2026 Manas Hospital <span>Care, made clear.</span></div>
       </section>
       <aside className="login-art" aria-hidden="true">
         <div className="login-orbit orbit-a" /><div className="login-orbit orbit-b" />
-        <div className="login-quote"><span className="quote-mark">“</span><p>A little more time for people.<br />A little less time on paperwork.</p><span>THE WELLNEST PROMISE</span></div>
+        <div className="login-quote"><span className="quote-mark">“</span><p>A little more time for people.<br />A little less time on paperwork.</p><span>Manas Hospital PROMISE</span></div>
         <div className="login-art-note"><Activity size={17} /> Thoughtful care, made simple.</div>
       </aside>
     </main>

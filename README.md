@@ -1,6 +1,6 @@
-# Wellnest — appointment and patient management
+# Manas Hospital — appointment and patient management
 
-Wellnest is a mobile-friendly single-provider appointment app built with Next.js, TypeScript, Tailwind CSS, and open-source libraries. Without Supabase credentials it runs as a **synthetic, in-memory demo**. When Supabase is configured, email magic-link authentication, an attendee portal, RLS-protected booking/payment/record APIs, private file uploads, and short-lived signed file links are enabled. The host dashboard remains a preview and is not connected to persisted host workflows.
+Manas Hospital is a mobile-friendly single-provider appointment app built with Next.js, TypeScript, Tailwind CSS, and open-source libraries. Without Supabase credentials it runs as a **synthetic, in-memory demo**. When Supabase is configured, email magic-link authentication, an attendee portal, RLS-protected booking/payment/record APIs, private file uploads, and short-lived signed file links are enabled. The host dashboard remains a preview and is not connected to persisted host workflows.
 
 > **Do not use the host dashboard to manage real patients.** Its schedule and actions still use synthetic in-memory data. The attendee portal and API use Supabase when configured, but this MVP has not had an independent security audit or production privacy/compliance review.
 
@@ -33,7 +33,7 @@ The host dashboard data is synthetic and resets when the page reloads. The dashb
 2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from the project API settings. Keep `SUPABASE_SERVICE_ROLE_KEY` server-only; never prefix it with `NEXT_PUBLIC_`.
 3. Apply `supabase/migrations/202611290001_initial_schema.sql` in the SQL editor, then apply `supabase/seed.sql` for placeholder host settings.
 4. Enable email OTP in Supabase Auth and add your local and deployed `/auth/callback` URLs to the allowed redirect URLs.
-5. Create the host's Supabase Auth account. Promote that profile to `host` from a trusted SQL editor/admin session; never expose role editing to attendees. For example: `update public.profiles set role = 'host' where id = (select id from auth.users where email = 'host@example.com');`
+5. Create the host's Supabase Auth account. Promote that profile to `host` from a trusted SQL editor/admin session; never expose role editing to attendees. For example: `update public.profiles set role = 'host' where id = (select id from auth.users where email = 'ipvikas@gmail.com');`
 6. Replace the placeholder VPA, provider name, phone, and consultation fee before using the UPI deep link.
 
 The migration uses RLS, a unique UTC slot start, a partial unique active-booking index, an atomic `book_slot` RPC, unique UTRs, owner-scoped record policies, a private Storage bucket, and a one-minute hold expiry job. Audit triggers record clinical-record, file, and payment writes; authenticated record endpoints audit reads and issue 60-second signed URLs. **The migration requires Supabase's `pg_cron` extension.** Review the SQL and run isolated RLS and concurrency tests against your own project before use.

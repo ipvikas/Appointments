@@ -18,9 +18,11 @@ import {
   Filter,
   LayoutDashboard,
   Mail,
+  MapPin,
   Menu,
   MessageCircle,
   MoreHorizontal,
+  Phone,
   Plus,
   Search,
   Settings,
@@ -146,13 +148,13 @@ export default function Home({ demoMode = true }: { demoMode?: boolean }) {
       <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
         <div className="brand">
           <div className="brand-mark"><Activity size={21} strokeWidth={2.2} /></div>
-          <div><span className="brand-name">wellnest</span><span className="brand-label">CARE, MADE CLEAR</span></div>
+          <div><span className="brand-name">Manas Hospital</span><span className="brand-label">(Addiction Rehabilitation and Mental Illness Prevention Center)</span></div>
           <button className="icon-button mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={18} /></button>
         </div>
 
         <button className="workspace-switch">
           <span className="workspace-avatar">SM</span>
-          <span className="workspace-copy"><strong>Dr. Sanjay Mehta</strong><small>Personal practice</small></span>
+          <span className="workspace-copy"><strong>Dr. Santosh Kumar</strong><small>Personal practice</small></span>
           <ChevronDown size={15} className="muted-icon" />
         </button>
 
@@ -207,13 +209,48 @@ export default function Home({ demoMode = true }: { demoMode?: boolean }) {
             </div>
           </div>
 
+          {activePage === "Overview" && (
+            <section className="hospital-intro" aria-labelledby="hospital-intro-title">
+              <div className="hospital-intro-image">
+                <Image
+                  src="/manas-hospital.svg"
+                  alt="Illustration of a welcoming hospital surrounded by greenery"
+                  fill
+                  priority
+                  sizes="(max-width: 680px) 100vw, 40vw"
+                />
+              </div>
+              <div className="hospital-intro-content">
+                <span className="hospital-intro-kicker">CARE & RECOVERY IN PATNA</span>
+                <h2 id="hospital-intro-title">Manas Hospital</h2>
+                <p className="hospital-intro-subtitle">Addiction Rehabilitation and Mental Illness Prevention Center</p>
+                <div className="hospital-contact">
+                  <MapPin size={17} aria-hidden="true" />
+                  <address>Maurya Vihar, Road No-3, Khagaul - Phulwari Sharif Rd, Patna, Bihar 801505</address>
+                </div>
+                <a className="hospital-contact hospital-phone" href="tel:+918757561000">
+                  <Phone size={17} aria-hidden="true" />
+                  <span>+91 8757561000</span>
+                </a>
+                <div className="hospital-intro-actions">
+                  <a className="button button-primary" href="https://maps.app.goo.gl/9rttndYEAq1wgUHj6" target="_blank" rel="noreferrer">
+                    Get directions <ArrowRight size={15} />
+                  </a>
+                  <a className="button button-secondary" href="https://www.youtube.com/@ManasHospitalPatna" target="_blank" rel="noreferrer">
+                    <ArrowUpRight size={16} /> YouTube
+                  </a>
+                </div>
+              </div>
+            </section>
+          )}
+
           {activePage === "Overview" ? (
             <Dashboard appointments={appointments} visibleAppointments={visibleAppointments} onSelect={setSelectedBooking} onNavigate={setActivePage} />
           ) : (
             <WorkspacePage page={activePage} appointments={visibleAppointments} onSelect={setSelectedBooking} onNew={() => setShowBooking(true)} />
           )}
 
-          <footer className="page-footer"><span>© 2026 Wellnest Health</span><span><ShieldCheck size={13} /> Demo only · no patient data</span><span>Built for better care, together.</span></footer>
+          <footer className="page-footer"><span>© 2026 Manas Hospital</span><span><ShieldCheck size={13} /> Demo only · no patient data</span><span>Built for better care, together.</span></footer>
         </div>
       </section>
 
@@ -342,7 +379,7 @@ function WorkspacePage({ page, appointments, onSelect, onNew }: { page: PageKey;
   }
   if (page === "Payments") {
     const paymentItems = appointments.filter((item) => item.status !== "Cancelled");
-    return <section className="panel workspace-panel"><div className="panel-heading"><div><div className="panel-kicker">UPI PAYMENT TRACKER</div><h2>Payments <span className="count-pill">{paymentItems.length}</span></h2></div><span className="secure-caption"><ShieldCheck size={15} /> No payment gateway connected</span></div><div className="table-scroll"><table><thead><tr><th>BOOKING</th><th>AMOUNT</th><th>PAYMENT STATUS</th><th>DATE</th><th /></tr></thead><tbody>{paymentItems.map((item) => <tr key={item.id} onClick={() => onSelect(item)}><td><span className="table-patient"><Avatar person={item} /><span><strong>{item.name}</strong><small>{item.id}</small></span></span></td><td className="amount-cell">{money(item.amount)}</td><td><span className={`payment-status ${item.status === "Awaiting payment" ? "payment-pending" : "payment-paid"}`}><i />{item.status === "Awaiting payment" ? "Awaiting UTR" : "Paid"}</span></td><td>Nov 29, 2026</td><td><button className="row-action" onClick={(event) => { event.stopPropagation(); onSelect(item); }}>{item.status === "Awaiting payment" ? "Review" : "Details"} <ArrowRight size={14} /></button></td></tr>)}</tbody></table></div><div className="payments-note"><CircleDollarSign size={18} /><span>Payments are verified manually against your bank or UPI app. Wellnest never collects or stores card details.</span></div></section>;
+    return <section className="panel workspace-panel"><div className="panel-heading"><div><div className="panel-kicker">UPI PAYMENT TRACKER</div><h2>Payments <span className="count-pill">{paymentItems.length}</span></h2></div><span className="secure-caption"><ShieldCheck size={15} /> No payment gateway connected</span></div><div className="table-scroll"><table><thead><tr><th>BOOKING</th><th>AMOUNT</th><th>PAYMENT STATUS</th><th>DATE</th><th /></tr></thead><tbody>{paymentItems.map((item) => <tr key={item.id} onClick={() => onSelect(item)}><td><span className="table-patient"><Avatar person={item} /><span><strong>{item.name}</strong><small>{item.id}</small></span></span></td><td className="amount-cell">{money(item.amount)}</td><td><span className={`payment-status ${item.status === "Awaiting payment" ? "payment-pending" : "payment-paid"}`}><i />{item.status === "Awaiting payment" ? "Awaiting UTR" : "Paid"}</span></td><td>Nov 29, 2026</td><td><button className="row-action" onClick={(event) => { event.stopPropagation(); onSelect(item); }}>{item.status === "Awaiting payment" ? "Review" : "Details"} <ArrowRight size={14} /></button></td></tr>)}</tbody></table></div><div className="payments-note"><CircleDollarSign size={18} /><span>Payments are verified manually against your bank or UPI app. Manas Hospital never collects or stores card details.</span></div></section>;
   }
   return <section className="panel workspace-panel"><div className="panel-heading"><div><div className="panel-kicker">PRIVATE PATIENT FILES</div><h2>Consultation records</h2></div><span className="secure-caption"><ShieldCheck size={15} /> Production access controls not connected</span></div><div className="records-empty"><div className="records-empty-icon"><FileText size={23} /></div><h3>Clinical records stay private</h3><p>Completed visits can include typed notes, follow-up advice, and private attachments. Records are shown here after a visit is marked complete.</p><div className="records-feature"><span><ShieldCheck size={15} /> Access-controlled</span><span><Activity size={15} /> Audit logged</span><span><Clock3 size={15} /> Version history</span></div></div></section>;
 }

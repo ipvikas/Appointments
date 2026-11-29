@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wellnest — Care, made clear",
+  title: "Manas Hospital — Addiction Rehabilitation and Mental Illness Prevention Center",
   description: "A thoughtful workspace for appointments, payments, and private patient care.",
 };
 
