@@ -4,6 +4,7 @@ import Image from "next/image";
 import QRCode from "qrcode";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { createSupabaseServerClient, hasSupabaseConfig } from "@/lib/supabase/server";
 import { AvailableSlots, CancelBooking, PaymentSubmission } from "./portal-actions";
 
@@ -39,8 +40,17 @@ function getBookingSlot(booking: Booking) {
   return Array.isArray(booking.slot) ? booking.slot[0] ?? null : booking.slot;
 }
 
-export default async function AttendeePortal() {
+export default function AttendeePortal() {
   if (!hasSupabaseConfig()) redirect("/login");
+
+  return (
+    <Suspense fallback={<main className="portal-shell auth-loading" role="status">Loading your portal…</main>}>
+      <AuthenticatedPortal />
+    </Suspense>
+  );
+}
+
+async function AuthenticatedPortal() {
   const supabase = await createSupabaseServerClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) redirect("/login");
